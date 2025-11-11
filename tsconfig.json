@@ -8,11 +8,13 @@
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "noEmit": true
+    "noEmit": true,
+    "types": ["jest", "@testing-library/jest-dom", "node"]
   },
   "files": [],
   "references": [
     { "path": "./tsconfig.app.json" },
-    { "path": "./tsconfig.node.json"}
+    { "path": "./tsconfig.node.json"},
+    { "path": "./tsconfig.test.json"}
 ]
 }
