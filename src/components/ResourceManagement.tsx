@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import { resourceService } from "../services/api";
 import { Resource } from "../types";
 import ResourceCard from "./ResourceCard";
+import LoadingSpinner from "./LoadingSpinner";
 
 const siteOptions = [
   { id: "7f3c9d9e-8b2a-4f6e-9e3c-1a2f4e9c3b7d", name: "Tunja" },
@@ -322,8 +323,8 @@ export default function ResourceManagement() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
             {loading ? (
-              <div className="col-span-full text-center py-8">
-                Cargando recursos...
+              <div className="col-span-full">
+                <LoadingSpinner text="Cargando recursos..." color="green" size="md" />
               </div>
             ) : error ? (
               <div className="col-span-full text-center text-red-600 py-8">

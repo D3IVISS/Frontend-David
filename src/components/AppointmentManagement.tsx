@@ -3,6 +3,7 @@ import { appointmentService, availabilityService, siteService, holidayService, s
 import type { Appointment, Site } from "../types";
 import { Calendar, Plus, Search, Filter, Clock, User } from 'lucide-react';
 import { useModal } from './Modal';
+import LoadingSpinner from './LoadingSpinner';
 
 const AppointmentManagement: React.FC = () => {
   const [selectedTab, setSelectedTab] = useState('appointments');
@@ -462,10 +463,7 @@ const AppointmentManagement: React.FC = () => {
   const renderAppointments = () => (
     <div className="space-y-6">
       {loading ? (
-        <div className="text-center py-10 text-gray-500">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          Cargando datos...
-        </div>
+        <LoadingSpinner text="Cargando citas..." color="blue" size="md" />
       ) : (
         <>
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -736,10 +734,7 @@ const AppointmentManagement: React.FC = () => {
   const renderAvailability = () => (
     <div className="space-y-6">
       {loading ? (
-        <div className="text-center py-10 text-gray-500">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          Cargando disponibilidad...
-        </div>
+        <LoadingSpinner text="Cargando disponibilidad..." color="green" size="md" />
       ) : (
         <>
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
@@ -837,10 +832,7 @@ const AppointmentManagement: React.FC = () => {
     return (
       <div className="space-y-6">
         {loading ? (
-          <div className="text-center py-10 text-gray-500">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-4"></div>
-            Cargando anulaciones...
-          </div>
+          <LoadingSpinner text="Cargando anulaciones..." color="purple" size="md" />
         ) : (
           <>
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">

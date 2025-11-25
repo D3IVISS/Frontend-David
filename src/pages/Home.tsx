@@ -98,7 +98,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto text-center mb-12">
           <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Nuestro Equipo</h2>
           <p className="text-gray-600 dark:text-gray-400 mt-2">
-            DevV - 5 ingenieros de 7º semestre comprometidos con la innovación.
+            DevV - 6 ingenieros de 7º semestre comprometidos con la innovación.
           </p>
         </div>
         <div className="max-w-4xl mx-auto">

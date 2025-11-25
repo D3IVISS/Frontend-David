@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import { specialistService } from "../services/api";
 import { Specialist } from "../types";
 import SpecialistForm from "./SpecialistForm";
+import LoadingSpinner from "./LoadingSpinner";
 
 const SpecialistManagement: React.FC = () => {
   const [showAddForm, setShowAddForm] = useState(false);
@@ -99,8 +100,8 @@ const SpecialistManagement: React.FC = () => {
       {/* Specialists Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {loading ? (
-          <div className="col-span-full text-center py-8">
-            Cargando especialistas...
+          <div className="col-span-full">
+            <LoadingSpinner text="Cargando especialistas..." color="indigo" size="md" />
           </div>
         ) : error ? (
           <div className="col-span-full text-center text-red-600 py-8">

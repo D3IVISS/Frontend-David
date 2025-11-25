@@ -5,6 +5,7 @@ import { paymentService } from "../services/api";
 import type { Payment } from "../types";
 import { formatCurrency, formatDate } from "../utils/formatters";
 import RefundTable from "./RefundTable";
+import LoadingSpinner from "./LoadingSpinner";
 
 const PaymentManagement: React.FC = () => {
   const [selectedTab, setSelectedTab] = useState("payments");
@@ -113,7 +114,7 @@ const PaymentManagement: React.FC = () => {
         <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
           <div className="overflow-x-auto">
             {loadingPayments ? (
-              <div className="text-center py-8 text-gray-600 dark:text-gray-300">Cargando pagos...</div>
+              <LoadingSpinner text="Cargando pagos..." color="purple" size="md" />
             ) : errorPayments ? (
               <div className="text-center text-red-500 dark:text-red-400 py-8">{errorPayments}</div>
             ) : (

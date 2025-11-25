@@ -4,6 +4,7 @@ import { Site, SiteHours, Holiday } from '../types';
 import { siteService, siteHoursService, holidayService } from '../services/api';
 import FormModal from './FormModal';
 import { useModal } from './Modal';
+import LoadingSpinner from './LoadingSpinner';
 
 const SiteConfiguration: React.FC = () => {
   const [selectedTab, setSelectedTab] = useState('sites');
@@ -409,10 +410,7 @@ const SiteConfiguration: React.FC = () => {
       </div>
 
       {loading ? (
-        <div className="text-center py-10 text-gray-500">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          Cargando sitios...
-        </div>
+        <LoadingSpinner text="Cargando sitios..." color="blue" size="md" />
       ) : sites.length === 0 ? (
         <div className="text-center py-10 text-gray-500 dark:text-gray-400">
           <MapPin className="w-12 h-12 mx-auto mb-4 text-gray-400 dark:text-gray-500" />
@@ -506,10 +504,7 @@ const SiteConfiguration: React.FC = () => {
       </div>
 
       {loading ? (
-        <div className="text-center py-10 text-gray-500">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          Cargando horarios...
-        </div>
+        <LoadingSpinner text="Cargando horarios..." color="indigo" size="md" />
       ) : siteHours.length === 0 ? (
         <div className="text-center py-10 text-gray-500 dark:text-gray-400">
           <Clock className="w-12 h-12 mx-auto mb-4 text-gray-400 dark:text-gray-500" />
@@ -598,10 +593,7 @@ const SiteConfiguration: React.FC = () => {
       </div>
 
       {loading ? (
-        <div className="text-center py-10 text-gray-500">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          Cargando feriados...
-        </div>
+        <LoadingSpinner text="Cargando feriados..." color="green" size="md" />
       ) : holidays.length === 0 ? (
         <div className="text-center py-10 text-gray-500 dark:text-gray-400">
           <Calendar className="w-12 h-12 mx-auto mb-4 text-gray-400 dark:text-gray-500" />
