@@ -1,33 +1,27 @@
 # Etapa 1: Construcción
 FROM node:20-alpine AS build
 
-# Crear directorio de trabajo
 WORKDIR /app
 
-# Copiar archivos de configuración
 COPY package*.json ./
-
-# Instalar dependencias
 RUN npm install
 
-# Copiar todo el código fuente
 COPY . .
-
-# Construir la aplicación
 RUN npm run build
 
+# Etapa 2: Servidor con 'serve'
+FROM node:20-alpine
 
-# Etapa 2: Servidor Nginx para producción
-FROM nginx:stable-alpine
+WORKDIR /app
 
-# Copiar archivos construidos desde la etapa anterior
-COPY --from=build /app/dist /usr/share/nginx/html
+# Instalar 'serve' globalmente
+RUN npm install -g serve
 
-# Copiar configuración personalizada de Nginx (opcional)
-# COPY nginx.conf /etc/nginx/conf.d/default.conf
+# Copiar archivos construidos
+COPY --from=build /app/dist .
 
-# Exponer el puerto por el que servirá Nginx
-EXPOSE 80
+# Exponer el puerto que usará 'serve'
+EXPOSE 3000
 
-# Iniciar Nginx
-CMD ["nginx", "-g", "daemon off;"]
+# Comando para servir la app
+CMD ["serve", "-s", ".", "-l", "3000"]
